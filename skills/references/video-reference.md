@@ -14,9 +14,9 @@ Read for `create reference` image/video/audio inputs. Query `pixverse capabiliti
 | `-q, --quality <q>` | Video quality | model-specific; see [video model reference](video-models.md) |
 | `--aspect-ratio <ratio>` | Aspect ratio | model-specific; see framing notes below |
 | `-d, --duration <seconds-or-auto>` | Duration | `auto` only with a video reference, on the models noted below |
-| `--task-type <type>` | Seedance 2.5 / Draft task intent | `auto` (default), `reference`, `edit`, `extend`; rejected for other models |
+| `--task-type <type>` | Seedance 2.5 / Flash / Draft task intent | `auto` (default), `reference`, `edit`, `extend`; rejected for other models |
 | `--audio` / `--no-audio` | Enable or disable audio generation | model-dependent |
-| `--count <number>` | Number of generations | `1`–`4` |
+| `--count <number>` | Number of generations | `1`–`4`; Seedance 2.5 Flash always creates one |
 | `--seed <number>` | Random seed | any integer |
 | `--off-peak` | Use off-peak pricing | flag |
 | `--idempotency-key <key>` | Stable safe-retry key; see execution contract | optional |
@@ -29,8 +29,9 @@ Assets keep flag order and are labeled per type in the prompt: `@image1`, `@vide
 | Model | Images | Videos | Audios | Constraints and behavior |
 |:---|:---|:---|:---|:---|
 | V6 (`v6`) | max 10 | max 2 | no | MP4/MOV, each `1`–`15s`, ceil-each total ≤ `15s`, width/height ≤ `3840`; video locks `--duration auto` |
-| PixVerse C1 / v5.6 | max 7 | no | no | image-only |
-| Seedance 2.5 (and Draft) | max 30 | max 10 | max 10 | max 50 inputs; known video total ≤ `30s`, known audio total ≤ `30s`; video defaults to `--duration auto`, explicit `4`–`30s` allowed |
+| PixVerse C1 | max 7 | no | no | image-only |
+| Seedance 2.5 (and Draft) | max 30 | max 10 | max 10 | max 50 inputs; known video total ≤ `30s`; audio total ≤ `30s`; video defaults to `--duration auto`, explicit `4`–`30s` allowed |
+| Seedance 2.5 Flash (CLI 1.4.21+) | max 10 | max 5 | max 5 | audio-only is valid; audio MP3/WAV, each ≤ `15MiB` and `2`–`30s`, total ≤ `30s`; known video total ≤ `30s`; duration and framing as Seedance 2.5 |
 | Seedance 2.0 variants | max 9 | max 3 | max 3 | MP4/MOV videos each `2`–`15s`, ceil-each total ≤ `15s`, each ≤ `50MB`; audio each `2`–`15s`, total ≤ `15s`, known local file ≤ `15MB` |
 | MiniMax H3 | max 9 | max 3 | max 3 | count-only model validation; other checks are shared/backend-side |
 | MiniMax H3 Max | max 9 | max 3 | max 3 | max **12 total**; fixed `5`–`15s` duration even with video; count-only model validation |
@@ -40,12 +41,12 @@ Assets keep flag order and are labeled per type in the prompt: `@image1`, `@vide
 | Kling O3 Pro / Standard / 4K | max 7 without video; max 4 with video | max 1 | no | MP4/MOV `1`–`15s`, ≤ `200MB`, width/height ≤ `2048`; omit `--quality` |
 | Grok Imagine (`grok-imagine`) | `1`–`7` in image mode | exactly 1 in video mode | no | images and video are mutually exclusive; MP4 `1`–`8.7s`; video locks `--duration auto` |
 
-At least one image or video is required, except on Wan 3.0. Audio always needs a visual reference on Seedance and both H3 models. Count and combination checks run before upload. Format, size, dimension, and duration checks run locally when metadata is known; opaque media paths defer to the backend. Where `--duration auto` is locked, a fixed duration is an error; without a video reference, `auto` is invalid.
+At least one image or video is required, except on Wan 3.0 and Seedance 2.5 Flash. Audio needs a visual reference on the other Seedance models and both H3 models. Count and combination checks run before upload. Format, size, dimension, and video duration checks run locally when metadata is known; opaque media paths defer to the backend. Audio durations are checked by the service (CLI 1.4.21+). Where `--duration auto` is locked, a fixed duration is an error; without a video reference, `auto` is invalid.
 
 ## Framing
 
 - V6 with image or video references: `auto` (default) or a fixed ratio.
-- Seedance 2.5 with video and automatic duration: locked to `auto`. A fixed `4`–`30s` duration allows `auto` or a fixed ratio (default `16:9`).
+- Seedance 2.5 (and Flash and Draft) with video and automatic duration: locked to `auto`. A fixed `4`–`30s` duration allows `auto` or a fixed ratio (default `16:9`).
 - MiniMax H3 with an image: `auto` or a fixed ratio, default `16:9`. Without images, `auto` is rejected.
 - MiniMax H3 Max: `auto` (default, ignoring a saved ratio) or a fixed ratio.
 - Wan 3.0: default `auto`.

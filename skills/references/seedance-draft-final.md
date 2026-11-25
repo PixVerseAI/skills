@@ -23,9 +23,10 @@ Once Final creation is within the user's requested scope:
 
 ```bash
 pixverse create seedance-final --video-id "$DRAFT_ID" --no-wait --json
+pixverse create seedance-final --video-id "$DRAFT_ID" --quality 2160p --no-wait --json
 ```
 
-The source ID must be a positive safe integer. Final inherits generation settings server-side and produces 1080p; it is not generic upscaling. It accepts only the source ID, optional Relax flags, `--no-wait`, `--timeout` (default 300 seconds), and JSON/pipe mode. No prompt/model/quality overrides or idempotency key are supported.
+The source ID must be a positive safe integer. Final produces `1080p` by default or 4K with `--quality 2160p` (CLI 1.4.21+); other values exit 6. It inherits the other generation settings server-side and is not generic upscaling. It accepts only the source ID, `--quality`, optional Relax flags, `--no-wait`, `--timeout` (default 300 seconds), and JSON/pipe mode. No prompt/model overrides or idempotency key are supported.
 
 Every accepted Final submission creates a new paid task. Never automatically retry submission, including after a transport failure or an unsupported returned ID. Save `video_id`, `trace_id`, `cost_credits` and submitted `params` when returned. Recover with `task status` / `task wait --type video`, or inspect the Draft's linked Final IDs before considering another separately intended submission. Polling failure does not authorize creating another Final.
 

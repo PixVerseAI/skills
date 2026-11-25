@@ -1,19 +1,17 @@
 # Video model fallback reference
 
-Read only when installed capability discovery is unavailable or mode-specific behavior needs clarification. Prefer `pixverse capabilities create video --model <id> --json` (or `create reference` / `create transition`) for flags, enums and defaults. This catalog describes CLI 1.4.20; reference-input limits are in [video reference](video-reference.md).
+Read only when installed capability discovery is unavailable or mode-specific behavior needs clarification. Prefer `pixverse capabilities create video --model <id> --json` (or `create reference` / `create transition`) for flags, enums and defaults. This catalog describes CLI 1.4.24; reference-input limits are in [video reference](video-reference.md).
 
 | Model | `--model` value | Modes | Quality | Duration | Aspect ratio (Video mode) |
 |:---|:---|:---|:---|:---|:---|
 | PixVerse V6 | `v6` (default) | Video, Reference, Extend, two-frame Transition | `360p` `540p` `720p` `1080p` | `1`–`15` | `16:9` `21:9` `4:3` `1:1` `3:4` `9:16` `3:2` `2:3` |
 | PixVerse C1 | `pixverse-c1` | Video, Reference, two-frame Transition | `360p` `540p` `720p` `1080p` | `1`–`15` | V6 ratios except `21:9` |
-| PixVerse v5.6 | `v5.6` | Video, Reference, two-frame Transition, Motion Control | `360p` `480p` `540p` `720p` `1080p` | `1`–`10` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` |
-| Sora 2 / Sora 2 Pro | `sora-2`, `sora-2-pro` | Video | `720p` (Pro adds `1080p`) | `4` `8` `12` | `16:9` `9:16` |
 | Veo 3.1 Standard / Fast | `veo-3.1-standard`, `veo-3.1-fast` | Video, Transition | `720p` `1080p` `2160p` | `4` `6` `8` | `16:9` `9:16` |
 | Veo 3.1 Lite | `veo-3.1-lite` | Video, Transition | `720p` `1080p` | `4` `6` `8` | `16:9` `9:16` |
 | Grok Imagine | `grok-imagine` | Video, Reference, Extend | `480p` `720p` | `1`–`15` | `16:9` `4:3` `1:1` `9:16` `3:4` `3:2` `2:3` |
 | Grok Imagine 1.5 | `grok-imagine-1.5` | Video (I2V only) | `480p` `720p` `1080p` | `1`–`15` | derived from input image |
-| Happy Horse 1.0 | `happyhorse-1.0` | Video | `720p` `1080p` | `3`–`15` | `16:9` `9:16` `1:1` `4:3` `3:4` |
-| Seedance 2.5 | `seedance-2.5` | Video, Reference, two-frame Transition | `480p` `720p` (default) `1080p` | `4`–`30` | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
+| Seedance 2.5 | `seedance-2.5` | Video, Reference, two-frame Transition | `480p` `720p` (default) `1080p` `2160p` (CLI 1.4.21+) | `4`–`30` | `auto` `21:9` `16:9` `4:3` `1:1` `3:4` `9:16` |
+| Seedance 2.5 Flash | `seedance-2.5-flash` (CLI 1.4.21+) | Video, Reference, two-frame Transition | `480p` `720p` (default) | `4`–`30` | same rules as Draft |
 | Seedance 2.5 Draft | `seedance-2.5-480draft` (CLI 1.4.19+) | Video, Reference, two-frame Transition | `480p` | `4`–`30` | see [Draft and Final](seedance-draft-final.md) |
 | Seedance 2.0 Standard | `seedance-2.0-standard` | Video, Reference, Transition | `480p` `720p` `1080p` `2160p` | `4`–`15` | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
 | Seedance 2.0 Fast / Mini | `seedance-2.0-fast`, `seedance-2.0-mini` | Video, Reference, Transition | `480p` `720p` | `4`–`15` | `16:9` `4:3` `1:1` `3:4` `9:16` `21:9` |
@@ -26,9 +24,9 @@ Read only when installed capability discovery is unavailable or mode-specific be
 | Kling 3.0 Pro / Standard / 4K | `kling-3.0-pro`, `kling-3.0-standard`, `kling-3.0-4k` | Video, Transition | set by model ID (omit `--quality`) | `3`–`15` | `16:9` `9:16` `1:1` |
 | Google Gemini Omni | `gemini-omni-flash` | Video, Reference | `720p` | `3`–`10` | `16:9` `9:16` |
 
-Default duration is `5` (Veo and Sora `4`). Multi-frame Transition (3+ keyframes) uses `v5`; Modify uses `v5.5`.
+Default duration is `5` (Veo `4`). From CLI 1.4.21, an explicit duration outside the model's list fails with exit 6 instead of being adjusted. Transition takes exactly two keyframes. Motion Control uses `v5.6`, and Modify uses `v5.5`.
 
-**Region:** `--region cn` allows only `v6`, `pixverse-c1`, `v5.6`, `v5.5`, `v5`, `seedance-2.5`, `seedance-2.5-480draft`, `seedance-2.0-standard`, `seedance-2.0-fast`, `seedance-2.0-mini`, and `happyhorse-1.0`. Every other model is global only, subject to upstream access.
+**Region:** for Video, Reference and Transition, `--region cn` allows only `v6`, `pixverse-c1`, `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.5-480draft`, `seedance-2.0-standard`, `seedance-2.0-fast`, `seedance-2.0-mini`, `wan-3.0`, and `kling-4.0` (Wan 3.0 and Kling 4.0 need CLI 1.4.24+ in CN). Extend uses `v6`, Modify `v5.5`, and Motion Control `v5.6`. Every other model is global only, subject to upstream access.
 
 ## Behavior the registry does not express
 
@@ -38,18 +36,19 @@ Default duration is `5` (Veo and Sora `4`). Multi-frame Transition (3+ keyframes
   - H3 Reference with an image accepts `auto` but defaults to `16:9` (or a saved default); without images, `auto` is rejected.
   - H3 Max Reference defaults to `auto` and ignores a saved ratio.
   - Seedance 2.5 accepts `auto` in T2V and Reference, but image-to-video uses fixed ratios.
+  - Seedance 2.5 Flash framing follows the [Draft rules](seedance-draft-final.md): fixed ratios for T2V, automatic framing for I2V. Flash always creates one video; `--count` has no effect.
   - FLUX 3 image-to-video defaults to `auto`.
   - Kling 4.0 Reference also accepts `auto` but defaults to `16:9`; Kling 4.0 I2V and Transition derive framing from images.
   - Grok Imagine Reference with a video derives framing from the source.
-- **Video-reference duration:** a reference video sets duration to `auto` for V6, Grok Imagine, Gemini Omni, Seedance 2.5, and Wan 3.0. For Seedance 2.5, choosing a fixed `4`–`30` duration restores the fixed ratio choices. For Wan 3.0, a fixed duration is capped at `floor(30 - reference video duration)`.
-- **Prompt required:** Seedance 2.5 (and Draft), MiniMax H3 / H3 Max, FLUX 3, and Wan 3.0 require a prompt in every supported mode.
+- **Video-reference duration:** a reference video sets duration to `auto` for V6, Grok Imagine, Gemini Omni, Seedance 2.5 (and Flash and Draft), and Wan 3.0. For Seedance 2.5, choosing a fixed `4`–`30` duration restores the fixed ratio choices. For Wan 3.0, a fixed duration is capped at `floor(30 - reference video duration)`.
+- **Prompt required:** Seedance 2.5 (and Flash and Draft), MiniMax H3 / H3 Max, FLUX 3, and Wan 3.0 require a prompt in every supported mode.
 - **Unsupported CLI controls:**
-  - Seedance 2.5, H3, H3 Max, and Kling 4.0 expose no audio, multi-shot, or off-peak control.
+  - Seedance 2.5 (and Flash), H3, H3 Max, and Kling 4.0 expose no audio, multi-shot, or off-peak control.
   - FLUX 3 and Wan 3.0 allow audio but not multi-shot or off-peak.
   - Seedance 2.0, Kling, and Gemini Omni have no off-peak.
   - C1 forces multi-shot off.
 - **Quality selection:** Kling O3/3.0 select resolution by model ID, and an explicit `--quality` is ignored with a warning. Kling 4.0 sends quality, uses `1080p` ahead of a saved generic quality, and honors an explicit `720p`.
-- **Seedance 2.5 task type:** `--task-type auto|reference|edit|extend` (default `auto`) applies to Seedance 2.5 and its Draft.
+- **Seedance 2.5 task type:** `--task-type auto|reference|edit|extend` (default `auto`) applies to Seedance 2.5, Flash, and Draft.
 - **Grok Imagine 1.5** requires `--image`; there is no text-only generation.
 
 ## Examples

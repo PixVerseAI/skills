@@ -5,7 +5,7 @@ description: Create AI videos from text prompts (T2V), images (I2V), reference m
 
 # Create Video
 
-For text-to-video use `create video --prompt`; add `--image` for image-to-video. For `create reference` with image/video/audio references or source-video editing, read [reference generation](../references/video-reference.md) only; do not load it for a normal text/image-to-video request. For Seedance 480p Drafts and paid 1080p Final creation, read [Draft and Final](../references/seedance-draft-final.md).
+For text-to-video use `create video --prompt`; add `--image` for image-to-video. For `create reference` with image/video/audio references or source-video editing, read [reference generation](../references/video-reference.md) only; do not load it for a normal text/image-to-video request. For Seedance 480p Drafts and paid 1080p or 4K Final creation, read [Draft and Final](../references/seedance-draft-final.md).
 
 Relax flags are accepted; see the [execution contract](../references/execution-contract.md#relax-mode).
 

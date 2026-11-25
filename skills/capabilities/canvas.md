@@ -1,6 +1,6 @@
 ---
 name: pixverse:canvas
-description: Build and manage connected Canvas generation workflows from the CLI. Create projects, arrange layouts, inspect graphs, query node schemas, dry-run and apply patches, dispatch generation, rebind confirmation plans, recover nodes, manage versions, rerun, and extract audio. Query live capabilities instead of assuming node types or model mappings.
+description: Build and manage connected Canvas generation workflows from the CLI. Create projects, arrange layouts, inspect graphs, read nodes and schemas in batches, dry-run and apply patches, delete nodes with a confirmed impact, dispatch generation, rebind confirmation plans, recover nodes, manage versions, rerun, and extract audio. Query live capabilities instead of assuming node types or model mappings.
 ---
 
 # Canvas
@@ -38,12 +38,12 @@ Keep `project_id`, `node_id`, `history_id`, `session_id`, `run_id`, and plan IDs
 
 ## Project IDs
 
-Pass the project ID after the **complete command path**, or use the compatible `--project-id <id>` flag. One resolved ID is required; there is no default project. This covers all 15 project-scoped operations:
+Pass the project ID after the **complete command path**, or use the compatible `--project-id <id>` flag. One resolved ID is required; there is no default project. This covers all 16 project-scoped operations:
 
 - `arrange`
 - `graph get`, `graph status`, `graph invalid-nodes`, `graph reconcile`
 - `node get`, `node rerun`, `node versions`, `node version`, `node version apply`, `node extract-audio`
-- `patch dry-run`, `patch apply`, `dispatch`, `dispatch rebind`
+- `patch dry-run`, `patch apply`, `patch status`, `dispatch`, `dispatch rebind`
 
 `project create` and `node schema` take no project ID. Node/history identifiers remain named flags.
 
@@ -185,6 +185,18 @@ pixverse canvas node schema --node-type image_generate --json
 
 `node schema` is the live structure for one type. Do not snapshot it into this skill.
 
+Batch reads (CLI 1.4.23+) take a comma-separated list: up to 32 IDs with `--node-ids`, or up to 16 types with `--node-types`. Use the singular or the plural flag, not both.
+
+```bash
+pixverse canvas node get "$PROJECT_ID" --node-ids image_01,video_02 --json
+pixverse canvas node schema --node-types script,image_generate --max-response-bytes 65536 --json
+```
+
+- `--max-response-bytes` works only with the plural flags: 16384–262144, default 65536.
+- The response has a top-level `status` (`success`, `partial_success`, `failure`, or `deferred`), `counts`, and one `items[]` entry per unique input. Each item is `success` (with `node` or `schema`), `failure` (with `error.code`, `error.message`, `error.retryable`), or `deferred` (with `reason` and an optional `minimum_response_bytes`).
+- The command exits 0 when some items fail or are deferred. Check `status` and each item. Read deferred items again with fewer inputs or a larger budget.
+- If the service does not support batch reads, the command exits 6 with `BATCH_READ_UNSUPPORTED`. Use the singular flags.
+
 ### canvas node versions / version / version apply
 
 ```bash
@@ -259,12 +271,37 @@ printf '%s' '{"schema_version":"canvas_agent_graph.v1","base_edit_version":12,"n
 |:---|:---|
 | `<id>` or `--project-id <id>` | One resolved project ID required |
 | `--patch <input>` | Required graph_patch JSON (literal, file, or `-`) |
-| `--idempotency-key <key>` | Optional; derived automatically from `project_id` + canonical `graph_patch` |
+| `--idempotency-key <key>` | Optional for generic patches; derived automatically from `project_id` + canonical `graph_patch`. Required to apply a [confirmed deletion](#delete-nodes) |
 | `--session-id <id>` / `--run-id <id>` | Optional positive decimal strings |
 
-For the same project and unchanged patch, dry-run and apply reuse the same derived key. Supply `--idempotency-key` only when the workflow must own the retry key. When revising a patch after a graph change, rebuild it against the intended state and use a **new** key. Do not reuse an old key with only `base_edit_version` replaced; the backend rejects it.
+For the same project and unchanged generic patch, dry-run and apply reuse the same derived key. Supply `--idempotency-key` only when the workflow must own the retry key. When revising a patch after a graph change, rebuild it against the intended state and use a **new** key. Do not reuse an old key with only `base_edit_version` replaced; the backend rejects it.
 
-Dry-run and apply forward the supplied `base_edit_version` unchanged, even when it differs from the latest Graph version; do not rewrite it just to match. The CLI still reads Graph/capability context and validates schema, nodes, selectors, models and inputs; backend concurrency checks can still reject the request. Read the latest Graph when preparing a new patch, and inspect any backend conflict before retrying.
+Dry-run and apply forward the supplied `base_edit_version` unchanged, even when it differs from the latest Graph version; do not rewrite it just to match. For generic patches, the CLI still reads Graph/capability context and validates schema, nodes, selectors, models and inputs; backend concurrency checks can still reject the request. Read the latest Graph when preparing a new patch, and inspect any backend conflict before retrying.
+
+### Delete nodes
+
+A patch with a non-empty `deleted_node_ids` and no `nodes` is a pure non-cascade deletion (CLI 1.4.23+). The service plans its exact impact, and the CLI applies it as a single operation. Up to 32 targets are allowed.
+
+1. Dry-run the targets. The CLI uses its own preview key. Review the complete `delete_impact` in the response.
+2. Show the impact to the user. Add it unchanged to the original patch as `delete_impact` and save the file, for example `confirmed-delete.json`. Dry-run that file again; the CLI checks that the impact still matches.
+3. After the user confirms, choose a new submission key of up to 128 characters, record it, and apply once with `--idempotency-key`. Apply without the matching `delete_impact` or without a key fails with exit 6.
+
+```bash
+pixverse canvas patch dry-run "$PROJECT_ID" --patch confirmed-delete.json --json
+pixverse canvas patch apply "$PROJECT_ID" --patch confirmed-delete.json \
+  --idempotency-key "$SUBMISSION_KEY" --json
+```
+
+If the apply outcome is unknown (a timeout or `PATCH_OUTCOME_UNKNOWN`), do not apply again. Query the saved receipt in the same workspace with the same key and the original file:
+
+```bash
+pixverse canvas patch status "$PROJECT_ID" --idempotency-key "$SUBMISSION_KEY" \
+  --expected-graph-patch confirmed-delete.json --json
+```
+
+`patch status` is read-only. `outcome` is `applied`, `rejected`, or `unknown`. For `unknown`, read `record_status` (`not_found`, `pending`, `applying`, or `completed`) and `code`; query again later only when `retryable` is true, otherwise report the state to the user.
+
+A deletion is rejected when a target is missing or still running, the impact changed, or the graph version conflicts. Read the graph again, dry-run for a new impact, confirm it again, and use a new key. If the service does not support atomic deletion, the command exits 6 with `BATCH_DELETE_UNSUPPORTED`.
 
 ### Local validation (exit 6 before HTTP)
 
@@ -293,7 +330,7 @@ Updates are not JSON Merge Patch and not full-node replacement:
 
 To change dependencies on an agent-created node:
 
-1. Delete it in one patch
+1. Delete it with a [confirmed deletion](#delete-nodes)
 2. Read the latest graph and `edit_version` (do not guess the version)
 3. Create a replacement with a **new** project-unique `node_id` and the complete `depends_on` in a second patch
 4. Retarget every downstream dependency and payload reference, then read the graph again
@@ -367,7 +404,7 @@ After rebind, dispatch with the response `edit_version`, the **same** `node_ids`
 Exit codes follow the [execution contract](../references/execution-contract.md#waiting-and-recovery), with these Canvas specifics:
 
 - Exit 1 also covers an invalid or unapplied patch and dispatch `partial` / `failed`. Dispatch `skipped` / `no_ready_nodes` exit 0 unless `--require-dispatch` is set.
-- Exit 2 (timeout): if `patch apply` is unknown, retry the **same** patch with the **same** idempotency key. If `arrange` or `project create` timed out, read the graph or ask the user before retrying.
+- Exit 2 (timeout): if a generic `patch apply` is unknown, retry the **same** patch with the **same** idempotency key. For a deletion, query [`patch status`](#delete-nodes) instead. If `arrange` or `project create` timed out, read the graph or ask the user before retrying.
 - Exit 6: missing or conflicting project IDs, a malformed arrange ID, bad JSON, an illegal patch, or an unsupported model/selector. Nothing was written.
 - Backend errors keep their `code`, `error` and `trace_id`. For node-not-found, version or concurrency conflicts, read the graph again; for a conflict on a patch, rebuild it against the latest graph with a new idempotency key. For access errors, check the project's workspace and the authenticated account.
 

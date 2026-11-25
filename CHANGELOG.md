@@ -4,6 +4,27 @@ All notable changes to PixVerse Skills will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.38.0] - 2026-11-25
+
+Sync to PixVerse CLI **v1.4.24**.
+
+### Added
+- Seedance 2.5 Flash (`seedance-2.5-flash`) for text-to-video, image-to-video, two-frame transitions, and reference videos, including audio-only references.
+- Seedance 2.5 4K output (`--quality 2160p`) and 4K Seedance Final (`create seedance-final --quality 2160p`).
+- GPT Image 2.6 Flare and Sunburst with `--complexity`, PNG/JPEG/WebP/GIF/SVG output, GIF frame sizes, `--frame-count`, and `--frame-duration-ms`.
+- Kling Image 4.0 (`kling-image-4.0`) with 2K, 4K, and 8K output; the `8K` quality alias.
+- Canvas batch reads (`canvas node get --node-ids`, `canvas node schema --node-types`, `--max-response-bytes`), confirmed non-cascade node deletion, and `canvas patch status` for recovery.
+
+### Changed
+- Transition takes exactly two keyframes; the multi-frame `v5` path is gone.
+- V5.6 is listed for Motion Control only.
+- CN model lists match the CLI: video adds Seedance 2.5 Flash, Wan 3.0, and Kling 4.0; image is Qwen Image, MiniMax H3 Image, Seedream 5.5, and Seedream 4.0.
+- An explicit unsupported video duration now fails with exit 6 instead of being adjusted.
+- Reference audio durations are checked by the service, not locally.
+
+### Removed
+- Retired models: Sora 2, Sora 2 Pro, Happy Horse 1.0, PixVerse V5, Seedream 5.0 Lite, and Seedream 4.5. Character, item, and poster guidance now suggests Seedream 5.5 instead of Seedream 5.0 Lite.
+
 ## [1.37.1] - 2026-11-14
 
 Review and audit against PixVerse CLI **v1.4.20**: correct inaccurate behavior, remove internal details, cover missing commands, and remove outdated and duplicated guidance.

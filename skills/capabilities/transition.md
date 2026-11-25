@@ -1,24 +1,24 @@
 ---
 name: pixverse:transition
-description: Create smooth transition animations between two or more keyframe images
+description: Create smooth transition animations between a first and a last keyframe image
 ---
 
 # Transition
 
-Animate between two or more keyframe images: face/object morphs, scene transitions, before/after reveals, or storyboard frames.
+Animate from a first keyframe to a last keyframe: face/object morphs, scene transitions, or before/after reveals. Transition takes exactly two images (CLI 1.4.23+). For a longer storyboard, create one transition per consecutive pair of frames.
 
-Relax flags are accepted; see the [execution contract](../references/execution-contract.md#relax-mode). For Seedance 480p Drafts and paid 1080p Final creation, read [Draft and Final](../references/seedance-draft-final.md).
+Relax flags are accepted; see the [execution contract](../references/execution-contract.md#relax-mode). For Seedance 480p Drafts and paid 1080p or 4K Final creation, read [Draft and Final](../references/seedance-draft-final.md).
 
 ## create transition
 
 | Flag | Description | Values |
 |:---|:---|:---|
-| `--images <inputs...>` | Keyframes: local files, HTTPS URLs, image IDs, or media paths (2+ required) | -- |
-| `--prompt <text>` | Prompt to guide transition | optional generally; required for `seedance-2.5`, `seedance-2.5-480draft`, `minimax-h3`, `minimax-h3-max`, and `wan-3.0` |
+| `--images <inputs...>` | Keyframes: local files, HTTPS URLs, image IDs, or media paths (exactly 2) | -- |
+| `--prompt <text>` | Prompt to guide transition | optional generally; required for `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.5-480draft`, `minimax-h3`, `minimax-h3-max`, and `wan-3.0` |
 | `-m, --model <model>` | Video model | See the table below |
 | `-q, --quality <q>` | Video quality | model-specific (see table) |
 | `-d, --duration <sec>` | Duration | model-specific (default `5`; Veo `4`) |
-| `--count <n>` | Generations | `1`–`4`; two-frame transitions only |
+| `--count <n>` | Generations | `1`–`4`; Seedance 2.5 Flash always creates one |
 | `--seed <n>` | Random seed | -- |
 | `--audio` / `--no-audio` | Enable or disable audio generation | model-dependent |
 | `--off-peak` | Off-peak pricing | flag |
@@ -29,15 +29,12 @@ Framing is derived from the input images; there is no `--aspect-ratio` flag. Que
 
 ## Transition-capable models
 
-Two-frame models accept exactly two images. Only `v5` accepts three or more.
-
 | Model | `--model` value | Quality | Duration | Notes |
 |:---|:---|:---|:---|:---|
-| PixVerse V6 | `v6` (default) | `360p` `540p` `720p` `1080p` | `1`–`15` | Two frames only |
-| PixVerse C1 | `pixverse-c1` | `360p` `540p` `720p` `1080p` | `1`–`15` | Two frames only |
-| PixVerse v5.6 | `v5.6` | `360p` `480p` `540p` `720p` `1080p` | `1`–`10` | Two frames only |
-| PixVerse v5 | `v5` | `360p` `540p` `720p` `1080p` | `1`–`10` | **3+ frames only** |
-| Seedance 2.5 | `seedance-2.5` | `480p` `720p` (default) `1080p` | `4`–`30` | Prompt required; no audio/off-peak control |
+| PixVerse V6 | `v6` (default) | `360p` `540p` `720p` `1080p` | `1`–`15` | |
+| PixVerse C1 | `pixverse-c1` | `360p` `540p` `720p` `1080p` | `1`–`15` | |
+| Seedance 2.5 | `seedance-2.5` | `480p` `720p` (default) `1080p` `2160p` | `4`–`30` | Prompt required; no audio/off-peak control |
+| Seedance 2.5 Flash | `seedance-2.5-flash` (CLI 1.4.21+) | `480p` `720p` (default) | `4`–`30` | Prompt required; no audio/off-peak control |
 | Seedance 2.5 Draft | `seedance-2.5-480draft` | `480p` | `4`–`30` | Prompt required; see [Draft and Final](../references/seedance-draft-final.md) |
 | Seedance 2.0 Standard | `seedance-2.0-standard` | `480p` `720p` `1080p` `2160p` | `4`–`15` | No off-peak |
 | Seedance 2.0 Fast / Mini | `seedance-2.0-fast`, `seedance-2.0-mini` | `480p` `720p` | `4`–`15` | No off-peak |
@@ -49,13 +46,9 @@ Two-frame models accept exactly two images. Only `v5` accepts three or more.
 | Kling 4.0 | `kling-4.0` | `720p` `1080p` (default) | `3`–`30` | No audio control, multi-shot, or off-peak |
 | Kling O3 / 3.0 | `kling-o3-pro`, `kling-o3-standard`, `kling-o3-4k`, `kling-3.0-pro`, `kling-3.0-standard`, `kling-3.0-4k` | set by model ID (omit `--quality`) | `3`–`15` | No off-peak |
 
-In `--region cn`, only V6, C1, v5.6, v5 and the Seedance models are available.
+In `--region cn`, only V6, C1, the Seedance models, Wan 3.0, and Kling 4.0 are available; see [video models](../references/video-models.md) for the exact list.
 
 Kling O3/3.0 resolution is selected entirely by the model ID; an explicit `--quality` is ignored with a warning. Use the `-4k` IDs for the 4K tier.
-
-### Three or more images
-
-With 3+ images, omitting `--model` selects `v5`. An explicit model that does not support multi-frame transitions (including `v6`, `pixverse-c1`, and `v5.6`) fails validation with exit 6; pass `--model v5` or omit the flag. Multi-frame requests send no top-level count, so `--count` has no effect.
 
 ## Results
 
@@ -65,7 +58,6 @@ Follow the [execution contract](../references/execution-contract.md) for result 
 
 ```bash
 pixverse create transition --images ./a.jpg ./b.jpg --prompt "smooth morph" --quality 1080p --json
-pixverse create transition --images ./f1.jpg ./f2.jpg ./f3.jpg --model v5 --duration 10 --json
 pixverse create transition --model minimax-h3-max --images ./start.jpg ./end.jpg --prompt "A smooth orbiting camera move connects the scenes" --quality 768p --duration 10 --json
 pixverse create transition --model seedance-2.5 --images ./start.jpg ./end.jpg --prompt "A seamless transformation" --quality 1080p --duration 20 --no-wait --json
 ```

@@ -26,7 +26,7 @@ Use concrete palette names and purposeful symbols. Two to four colors and halfto
 
 ## Generate
 
-Use [create-and-edit-image](create-and-edit-image.md) for current models, qualities, regions, and reference limits. For a poster, prefer a model supporting the requested ratio and detail level; `gemini-3.1-flash` is one option for detailed line work, `seedream-5.0-lite` for an illustrated treatment, and `qwen-image` for a lower-resolution draft. Filter by region before calling. Draft-then-final is optional, not an automatic second paid generation.
+Use [create-and-edit-image](create-and-edit-image.md) for current models, qualities, regions, and reference limits. For a poster, prefer a model supporting the requested ratio and detail level; `gemini-3.1-flash` is one option for detailed line work, `seedream-5.5` for an illustrated treatment, and `qwen-image` for a lower-resolution draft. Filter by region before calling. Draft-then-final is optional, not an automatic second paid generation.
 
 Common formats: movie/book cover `2:3`, album cover `1:1`, social post `4:5` or `1:1`, horizontal art `3:2` or `16:9`. Match exact print dimensions when requested; 12×36 inches is 1:3, not 9:16. If a model lacks the target ratio, generate an appropriate source and explain the required crop/layout preparation.
 
