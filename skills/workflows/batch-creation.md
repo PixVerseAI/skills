@@ -5,7 +5,7 @@ description: Submit multiple creations efficiently and recover individual failur
 
 Choose the batch form:
 
-- Same parameters: `create video --count <n> --no-wait --json` (or the relevant image/motion-control command); `--count` is 1–4 per request.
+- Same parameters: `create video --count <n> --no-wait --json` (or another create command that accepts `--count`); `--count` is 1–4 per request.
 - Different prompts or seeds: separate `--no-wait` requests. Bound submissions by available concurrency from `account slots --json`; avoid a barrier waiting for unrelated work when slots remain.
 
 Check available credits and any known per-request cost before a large batch; a positive balance alone does not prove the whole batch is affordable. All requests use the active workspace; use `--workspace-id <id>` per command to target a different one without switching.

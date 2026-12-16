@@ -35,11 +35,11 @@ Start at [`skills/SKILL.md`](skills/SKILL.md): it routes each task to the one fi
 
 ## Models and parameters
 
-This skill documents CLI 1.4.24. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
+This skill documents CLI 1.5.1. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
 
 ```bash
 pixverse capabilities create --json
-pixverse capabilities create video --model v6 --json
+pixverse capabilities create video --model pixverse-v7 --json
 ```
 
 Canvas nodes and MiniApp schemas are live and must be discovered separately (`pixverse capabilities canvas --node-type <type> --json`, `pixverse miniapps info <id> --json`).

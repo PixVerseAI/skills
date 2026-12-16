@@ -5,7 +5,7 @@ description: Generate speech audio from text (TTS) using MiniMax or ElevenLabs v
 
 # Create Voice (Text-to-Speech)
 
-Generate speech audio from text with `pixverse create voice`. The result is a **standalone audio asset**; to put a voiceover on a clip, mux it yourself (for example with ffmpeg). Voice is **not available** in `--region cn` (exit 6 before any upload or API request).
+Generate speech audio from text with `pixverse create voice`. The result is a **standalone audio asset**; to put a voiceover on a clip, mux it yourself (for example with ffmpeg). Available models differ by region; check `pixverse voice models --json`.
 
 Browse models, languages, and preset voices first (no auth required):
 
@@ -23,7 +23,7 @@ pixverse voice presets --provider minimax --language en --json
 | `--voice-id <id>` | PixVerse preset voice ID (**recommended**) | from `pixverse voice presets` |
 | `--provider-voice-id <id>` | Provider's raw voice ID (when not using a preset) | -- |
 | `--language <code>` | Language code | `auto` (default) |
-| `--speed <n>` | Speech speed | ElevenLabs `0.7`–`1.2`; MiniMax `0.5`–`2.0` (default `1.0`) |
+| `--speed <n>` | Speech speed | MiniMax `0.5`–`2.0`; other ElevenLabs `0.7`–`1.2` (default `1.0`); rejected by Eleven v4 and v4 Turbo |
 | `--output <path>` | Download the finished audio to this file or directory | optional |
 | `--client-request-id <id>` | Caller-side request id (tracing only, not deduplication) | optional |
 | `--no-wait` / `--timeout <sec>` / `--json` | Standard flags | timeout `300` |
@@ -51,6 +51,8 @@ Passing a flag for the other provider fails with exit 6 before submission.
 |:---|:---|:---|
 | MiniMax Speech 2.8 HD *(default)* | `speech-2.8-hd` | MiniMax |
 | MiniMax Speech 2.8 Turbo | `speech-2.8-turbo` | MiniMax |
+| Eleven v4 | `eleven-v4` (CLI 1.4.26+) | ElevenLabs |
+| Eleven v4 Turbo | `eleven-v4-turbo` (CLI 1.4.26+) | ElevenLabs |
 | Eleven Multilingual v2 | `eleven-multilingual-v2` | ElevenLabs |
 | Eleven v3 | `eleven-v3` | ElevenLabs |
 | Eleven Turbo v2.5 | `eleven-turbo-v2.5` | ElevenLabs |
@@ -77,4 +79,4 @@ To combine voice audio with a video, follow [video production](../workflows/vide
 - `pixverse:create-music` -- generate a music track from a prompt
 - `pixverse:asset-management` -- list, download, and delete audio assets (`--type audio`)
 - `pixverse:task-management` -- poll audio tasks after `--no-wait` (`--type audio`)
-- `pixverse:post-process-video` -- extend / upscale video (mux voice on externally)
+- `pixverse:post-process-video` -- upscale video (mux voice on externally)

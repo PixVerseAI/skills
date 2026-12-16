@@ -19,12 +19,10 @@ For MiniApp projects, pass the `project_id` and `--type miniapps` explicitly to 
 | `asset upload <input>` | local file or HTTPS URL | `{"id", "type", "name", "path", "url", "created_at"}` |
 | `asset delete <id>` | `--type`, `--source create\|upload` (default `create`) | `{"id", "type", "deleted": true}`, plus `asset_id` / `source` where applicable |
 
-`--type audio` is unavailable in `--region cn` (exit 6).
-
 ## Notes
 
 - **Status labels:** the `status` field in `asset info` (including MiniApps) is a display label such as `Completed` or `Generating`. Branch on `status_code`.
-- **Uploads:** accepted formats are jpg, png, webp, mp4 and mov, plus mp3, wav, m4a, aac and ogg in `global` (audio uploads are unavailable in `cn`). Local images larger than 1920×1920 or 5 MB are compressed before upload; the original file is not modified. Only `https://` URLs are accepted.
+- **Uploads:** accepted formats are jpg, png, webp, mp4, mov, mp3, wav, m4a, aac and ogg. Size limits and image compression follow [media inputs](../references/execution-contract.md#media-inputs-and-reuse); the original file is not modified. Only `https://` URLs are accepted.
 - **Uploaded assets are not downloadable.** `asset download` only accepts created assets. Uploaded audio is inspected with `asset info <id> --type audio --source upload`. Deleting an upload needs `--source upload` and an explicit `--type`.
 - **MiniApp download:** downloads the project's primary child asset (the first video, otherwise the first image) and reports it as `asset_id` / `asset_type`.
 - **Collisions:** downloads never overwrite. On exit 6, choose a fresh destination and download the same asset again; never regenerate.

@@ -1,6 +1,6 @@
 # CLI execution contract
 
-Read once when executing a creation chain or handling results. This describes CLI 1.4.24; use installed command help and version-specific behavior on older releases. Canvas, MiniApps and [schema-driven templates](../capabilities/template.md#schema-driven-templates) keep their own result contracts in their capabilities.
+Read once when executing a creation chain or handling results. This describes CLI 1.5.1; use installed command help and version-specific behavior on older releases. Canvas, MiniApps and [schema-driven templates](../capabilities/template.md#schema-driven-templates) keep their own result contracts in their capabilities.
 
 ## Streams and task identity
 
@@ -68,7 +68,7 @@ Do not run create a second time to parse an ID. Do not pipe create straight into
 
 ## Relax mode
 
-`create image`, `video`, `transition`, `reference`, `modify`, and `motion-control` accept Relax flags. [Seedance Final](seedance-draft-final.md) also accepts them with separate regional behavior:
+`create image`, `video`, `transition`, and `reference` accept Relax flags. [Seedance Final](seedance-draft-final.md) also accepts them with separate regional behavior:
 
 - `--relax-mode` or `--relax-mode true` sends true; `--relax-mode false` or `--no-relax-mode` sends false. The `--relax-mode=true/false` forms also work.
 - Omission sends no Relax field; it is not an explicit false. Preserve the user's choice. If both positive/negative flags appear, the last wins; prefer a single unambiguous choice.
@@ -84,6 +84,8 @@ The CLI uses a 60-second API request timeout, including creation submission and 
 `task status` exit 0 means the query succeeded, not that generation completed. Its `status` is a display label (`In queue`, `Generating`, `Completed`, `Failed`, `Not approved`); branch on the numeric `status_code`: 1 completed, 5/9/10 pending, 8 failed, 7/17 moderation-rejected. Only creation results and `task wait` use lowercase `"completed"`. Batch status queries return an ID-keyed map and can contain individual `error` objects even when the command succeeds. `task wait` waits for completion and reports generation failure separately.
 
 Status `7` and external moderation status `17` are terminal rejections for image/video/audio polling. `task status` still exits 0 for a successful query; waiting or creation polling exits 5 on rejection. Structured moderation errors include `error_type: "content_rejected"`, `status_code`, and `asset_id`. Preserve the ID, report the rejection, and stop polling; do not retry the same generation automatically or reinterpret it as a timeout.
+
+From CLI 1.4.30, `task status` and `task wait` add a `feedback` object (`title`, `next_action`) to rejected and failed results, and return no media URL for a rejected result. Show `next_action` to the user; a new submission needs a revised prompt or reference and the user's decision. When polling cannot determine a status, the error has `error_type: "status_unknown"`, `unresolved_ids`, and a read-only `next_action`, with exit 5; `failed_ids` excludes those IDs. Recheck the listed IDs with `task status` or `task wait`; do not resubmit.
 
 | Exit | Meaning | Next action |
 |:---|:---|:---|
@@ -108,7 +110,7 @@ Voice/music `--client-request-id` is tracing, not deduplication. Do not automati
 
 ## Media inputs and reuse
 
-Uploads retry transient transport and TLS/connection failures automatically; let the CLI finish. Permission, signature, validation and local-file errors are not retried. Never disable certificate verification to bypass a failure. Video uploads are capped at 50 MiB (local files and URL downloads) unless a model/template sets its own limit, such as 200 MiB for Kling O3/4.0 reference videos.
+Uploads retry transient transport and TLS/connection failures automatically; let the CLI finish. Permission, signature, validation and local-file errors are not retried. Never disable certificate verification to bypass a failure. Video uploads are capped at 200 MiB per file (local files and URL downloads) unless a template declares its own limit; the service validates video dimensions per model. Local JPEG, PNG, and WebP images are compressed as needed to fit `4096×4096` and 20 MB (V6: `1920×1920` and 5 MB); the original file is not modified. The service checks prompt length for image and video generation; the CLI sends the full prompt, so do not truncate it.
 
 Local files and external HTTPS image URLs are uploaded; URLs can be downloaded locally and re-uploaded. Reuse an existing compatible asset ID or media path to avoid that transfer. `http://` inputs are rejected. Image/video/audio acceptance and media limits depend on the command/model; query the installed capability before assembling mixed references.
 

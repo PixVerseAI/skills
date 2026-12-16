@@ -5,7 +5,7 @@ description: Browse and apply PixVerse effect templates — including viral AI e
 
 # Template
 
-Discover and use PixVerse effect templates to create videos or images. Templates are pre-configured effects that take your image (or video) as input and apply a specific transformation. Results, polling and recovery follow the [execution contract](../references/execution-contract.md) unless noted for schema-driven templates below.
+Discover and use PixVerse effect templates to create videos or images. Templates are pre-configured effects that take your images as input and apply a specific transformation. Results, polling and recovery follow the [execution contract](../references/execution-contract.md) unless noted for schema-driven templates below.
 
 ## Discover
 
@@ -16,9 +16,9 @@ Discover and use PixVerse effect templates to create videos or images. Templates
 | `template search "<keyword>" --json` | `{"items", "total"}` |
 | `template info <id> --json` | Full detail; always inspect it before choosing inputs |
 
-Useful `template info` fields: `template_type`, `effect_type`, `supported_features` (contains `1000` when video input is accepted; may be a scalar or an array), `duration`, `display_prompt` (presentation text, not a request for user input), `template_model`, `template_paid`, `video_base_cost`, `web_thumbnail_video_url`.
+Useful `template info` fields: `template_type`, `effect_type`, `supported_features`, `duration`, `display_prompt` (presentation text, not a request for user input), `template_model`, `template_paid`, `video_base_cost`, `web_thumbnail_video_url`.
 
-`template info` also returns normalized `input_requirements`: `images.required` / `optional`, `video_alternative`, `prompt.mode` and ordered `slots`. `complete: false` means some requirements are unknown; inspect the current detail rather than guessing. Slot descriptions and `example_url` explain the inputs. View an example before describing its contents, and never treat it as the user's own reference.
+`template info` also returns normalized `input_requirements`: `images.required` / `optional`, `prompt.mode` and ordered `slots`. `complete: false` means some requirements are unknown; inspect the current detail rather than guessing. Slot descriptions and `example_url` explain the inputs. View an example before describing its contents, and never treat it as the user's own reference.
 
 ## Classic effects
 
@@ -27,14 +27,14 @@ Classic effects declare their input through `effect_type`. Templates that declar
 | `effect_type` | Input |
 |:---|:---|
 | `0` | Text only; no image or video |
-| `1` | 1 image, or 1 video if `supported_features` contains `1000` |
+| `1` | 1 image |
 | `N > 1` | N required images; declared optional references may follow |
 
 | Flag | Notes |
 |:---|:---|
 | `--template-id <id>` | Required |
 | `--image <paths...>` | Required images first, then up to `input_requirements.images.optional` extra images for ordinary video effects. Image-output and text-only effects take no optional images |
-| `--video <pathOrId>` | Only when the template supports a video alternative; replaces the required image and cannot be combined with images |
+| `--video <pathOrId>` | Only for a [schema-driven template](#schema-driven-templates) with a video slot in `input_fields` (CLI 1.5.0+); other templates reject it |
 | `-q, --quality` | Default `720p`, model-dependent |
 | `-d, --duration` | Template default unless overridden |
 | `--aspect-ratio` | Optional override; image templates validate it against their model |
@@ -45,7 +45,6 @@ Classic effects declare their input through `effect_type`. Templates that declar
 ```bash
 pixverse template info 12345 --json
 pixverse create template --template-id 12345 --image ./photo.jpg --json
-pixverse create template --template-id 12345 --video 987654 --json
 ```
 
 The template decides the output type: `video_id` / `video_url` or `image_id` / `image_url`. Pass the matching `--type` to task and asset commands, and do not assume every template returns `video_id`.

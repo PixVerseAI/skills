@@ -50,11 +50,9 @@ image
 transition
 voice
 music
-extend
-modify
 upscale
 reference
-motion-control
+edit
 template
 seedance-final
 ```
@@ -75,8 +73,8 @@ pixverse capabilities create --json
       "capability_id": "create.video",
       "command": "pixverse create video",
       "description": "...",
-      "default_model": "v6",
-      "models": ["v6", "pixverse-c1"]
+      "default_model": "pixverse-v7",
+      "models": ["pixverse-v7", "v6"]
     }
   ]
 }
@@ -96,7 +94,7 @@ JSON schema is `pixverse_create_capability_query.v1`. The result already expands
 ### One mode + one model
 
 ```bash
-pixverse capabilities create video --model v6 --json
+pixverse capabilities create video --model pixverse-v7 --json
 pixverse capabilities create image --model qwen-image --json
 ```
 
@@ -112,7 +110,7 @@ Behavior:
 
 For template creation, the offline registry describes shared flags, not a specific template’s accepted overrides. Read `template info <id> --json`; [schema-driven templates](template.md#schema-driven-templates) define their own inputs and fixed output settings.
 
-`relax_mode` is declared with no boolean default and `on_invalid: backend` in six creation modes; this describes pass-through, not account eligibility. Image `background` is model-specific. See [Relax rules](../references/execution-contract.md#relax-mode) and [image options](create-and-edit-image.md#flags).
+`relax_mode` is declared with no boolean default and `on_invalid: backend` in five creation modes (`video`, `image`, `transition`, `reference`, `seedance-final`); this describes pass-through, not account eligibility. Image `background` is model-specific. See [Relax rules](../references/execution-contract.md#relax-mode) and [image options](create-and-edit-image.md#flags).
 
 `supported: false` for `audio`, `multi_shot` or `off_peak` describes unavailable CLI control, not an assertion that the model cannot generate sound, multiple shots, or receive service-side scheduling. Do not promise silent output merely because an audio switch is unsupported.
 
@@ -207,7 +205,7 @@ That command returns the unmodified Canvas node schema. Use `capabilities canvas
 
 ```bash
 # Offline: confirm this CLI's video flags for a model
-pixverse capabilities create video --model v6 --json
+pixverse capabilities create video --model pixverse-v7 --json
 
 # Online: confirm a Canvas node can use that model before patching
 pixverse capabilities canvas \

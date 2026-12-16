@@ -4,6 +4,31 @@ All notable changes to PixVerse Skills will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.39.0] - 2026-12-16
+
+Sync to PixVerse CLI **v1.5.1**.
+
+### Added
+- `create edit` for PixVerse V7, Seedance 2.5, Seedance 2.5 Flash, and Seedance 2.0, with source-video, reference, and quality limits (new `edit-video` capability).
+- PixVerse V7 as the default model for video, transition, reference, and edit, including mixed image, video, and audio references and audio-only references without a prompt.
+- Kling 4.5 Preview, HappyWan, and Kling 4.0 4K output.
+- Image models Nano Banana 3, Krea 3, and Krea 2; Kling Image 4.0 webpage and e-commerce layouts (`--image-layout`).
+- Eleven v4 and Eleven v4 Turbo voices, which do not accept `--speed`.
+- Canvas tools, media operations, image edits, services, clipboard, and editor documents, with dry-run keys and recovery rules.
+- Generation failure feedback (`feedback.next_action`) and the `status_unknown` recheck rule.
+
+### Changed
+- Seedream 5.5 is the default image model and supports up to `1440p`; the `3K` quality alias is gone.
+- Seedance 2.5 models use fixed ratios for text-to-video and the source image ratio for image-to-video. Flash no longer accepts audio-only references.
+- Kling O3 4K and Kling 3.0 4K support `create video` only.
+- Uploads: images fit `4096×4096` and 20 MB (V6: `1920×1920` and 5 MB); videos up to 200 MiB, with dimensions checked by the service. The service checks prompt length.
+- Music duration is automatic, and ElevenLabs music models no longer accept explicit lyrics.
+- Template `--video` works only with templates that have a video slot in `input_fields`.
+- Region notes point to region-specific capability queries instead of fixed lists. Voice, music, and audio assets are no longer described as unavailable in CN.
+
+### Removed
+- `create extend`, `create modify`, and `create motion-control`, with the `modify-video` and `motion-control` capabilities and their workflows. Use `create edit` to change video content.
+
 ## [1.38.0] - 2026-11-25
 
 Sync to PixVerse CLI **v1.4.24**.

@@ -122,7 +122,7 @@ Check before parallel submission and after exit 7 (concurrency limit). `shared_p
 | `config defaults set <mode> <key> <value>` | One key per call |
 | `config defaults reset [mode]` | All modes, or one mode back to built-in values |
 
-Creation defaults apply when a flag is omitted; explicit flags always win. They are stored per region. Modes: `video`, `image`, `transition`, `extend`, `modify`, `upscale`, `reference`, `template`, `motion_control`. Keys are snake_case and mode-specific: `model`, `quality`, `duration`, `aspect_ratio`, `count`, `audio`, `multi_shot`, `off_peak` (`upscale` accepts only `quality`). Models are validated against the mode; invalid values exit 6.
+Creation defaults apply when a flag is omitted; explicit flags always win. They are stored per region. Modes: `video`, `image`, `transition`, `upscale`, `reference`, `template` (CLI 1.5.0 removed `extend`, `modify`, and `motion_control`; `create edit` has no saved defaults). Keys are snake_case and mode-specific: `model`, `quality`, `duration`, `aspect_ratio`, `count`, `audio`, `multi_shot`, `off_peak` (`upscale` accepts only `quality`). Models are validated against the mode; invalid values exit 6.
 
 ```bash
 pixverse config defaults set video model v6 --json

@@ -27,7 +27,7 @@ Ask when asset roles actually matter and are unresolved: which image is an openi
 
 For character grids or multi-view sheets, prefer an existing single-view or clean scene still when available. If extracting or generating a suitable reference is needed, use [character-design](character-design.md) and preserve its registry. Do not demand that the user manually split images when available tools can do the authorized preparation.
 
-Reference limits, accepted media, region support, duration, and `--task-type` are owned by [create-video](create-video.md). In particular, Seedance video input uses `create reference --videos`; the separate `create extend` command does not support Seedance. Seedance 2.5 can declare reference/edit/extend intent through `--task-type`; do not apply that flag to 2.0.
+Reference limits, accepted media, region support, duration, and `--task-type` are owned by [create-video](create-video.md). In particular, Seedance video input uses `create reference --videos`, or `create edit --video` to edit one source video (CLI 1.5.0+; see [edit-video](edit-video.md)). In `create reference`, Seedance 2.5 can declare reference/edit/extend intent through `--task-type`; do not apply that flag to 2.0.
 
 ## Choose the operation and structure
 

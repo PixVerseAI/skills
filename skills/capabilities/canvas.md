@@ -1,6 +1,6 @@
 ---
 name: pixverse:canvas
-description: Build and manage connected Canvas generation workflows from the CLI. Create projects, arrange layouts, inspect graphs, read nodes and schemas in batches, dry-run and apply patches, delete nodes with a confirmed impact, dispatch generation, rebind confirmation plans, recover nodes, manage versions, rerun, and extract audio. Query live capabilities instead of assuming node types or model mappings.
+description: Build and manage connected Canvas generation workflows from the CLI. Create projects, arrange layouts, inspect graphs, read nodes and schemas in batches, dry-run and apply patches, delete nodes with a confirmed impact, dispatch generation, rebind confirmation plans, recover nodes, manage versions, rerun, extract audio, run Canvas tools and media operations, edit images, and read or save editor documents. Query live capabilities instead of assuming node types or model mappings.
 ---
 
 # Canvas
@@ -398,6 +398,31 @@ pixverse canvas dispatch \
 ```
 
 After rebind, dispatch with the response `edit_version`, the **same** `node_ids`, and the same plan ID. A plan ID authorizes one exact batch and must not be reused for a different batch.
+
+## Tools and editor operations (CLI 1.4.29+)
+
+These command groups act on an existing project. They need no browser (CLI 1.4.30+). Read each command's `--help` for its fields, and pass the project ID as the argument or with `--project-id`.
+
+| Command | Use |
+|:---|:---|
+| `canvas tool run <tool>` | Create result nodes with a tool from `capabilities canvas` and start generation |
+| `canvas media <operation>` | Run dedicated image and video operations, such as `image.redraw` or `video.cut`, on source nodes |
+| `canvas image crop` / `rotate-mirror` / `quick-split` | Edit an existing image and attach the results to its source node. Annotate in the Canvas web editor |
+| `canvas action <name>` | Call named Canvas services for projects, sharing, publishing, templates, and the toolbox; `--params` takes the request fields |
+| `canvas clipboard <operation>` | Copy groups, download group assets, create storyboard groups, and capture or apply toolbox content |
+| `canvas document get` / `save` | Read or save a `video_editor`, `storyboard_table`, or `3d_desk` document. Export files in the Canvas web editor |
+
+`tool run` and `media` start paid generation. Run them with `--dry-run` first, then run once with the reviewed key (`--expected-patch-key` for `tool run`, `--expected-key` for `media`). Use a fresh `--node-id` for each new result. After an interrupted run, keep the same `--node-id` and read that node before you run again; a repeated run with an existing target stops before a second submission. A new graph version needs a new dry run.
+
+```bash
+pixverse capabilities canvas --node-type "$TOOL" --json
+pixverse canvas tool run "$TOOL" "$PROJECT_ID" --source-node-id "$SOURCE_NODE" --node-id "$RESULT_NODE" \
+  --params params.json --dry-run --json
+pixverse canvas tool run "$TOOL" "$PROJECT_ID" --source-node-id "$SOURCE_NODE" --node-id "$RESULT_NODE" \
+  --params params.json --expected-patch-key "$PATCH_KEY" --json
+```
+
+The help text of each `canvas action` command marks it as read, write, or destructive. Run write actions only when the user asked for that change. Destructive actions, such as `project.delete` or `toolbox.delete`, cannot be undone: confirm the exact target with the user first. Save a document with the current `--edit-version`; a stale version fails, so read the document again before you retry. A failed `clipboard group.download` can be retried with the same output path; existing files are kept.
 
 ## Errors and recovery
 

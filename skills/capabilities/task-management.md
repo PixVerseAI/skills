@@ -15,7 +15,7 @@ Check or wait for existing generation tasks (`video_id`, `image_id`, `audio_id`)
 | `task status <id1> <id2> ... [--type T] --json` | Batch; also `--ids id1,id2` (do not combine with positional IDs) |
 | `task wait <id> [--type T] [--timeout 300] --json` | Block until completion, failure, or timeout |
 
-`--type` is `video` (default), `image`, `audio` or `miniapps`; all IDs in one call must be the same type. `--type audio` is unavailable in `--region cn` (exit 6). Run task commands in the same region and workspace as the creation.
+`--type` is `video` (default), `image`, `audio` or `miniapps`; all IDs in one call must be the same type. Run task commands in the same region and workspace as the creation.
 
 ## task status
 
@@ -43,8 +43,8 @@ Batch output is a map keyed by ID. Duplicate IDs are queried once, and a failed 
 | 5, 9 | In queue | Keep waiting |
 | 10 | Generating | Keep waiting |
 | 1 | Completed | Use the result |
-| 8 | Failed | Terminal |
-| 7, 17 | Not approved (moderation) | Terminal; preserve the ID, report, do not resubmit automatically |
+| 8 | Failed | Terminal; report `feedback.next_action` |
+| 7, 17 | Not approved (moderation) | Terminal; no media URL is returned. Preserve the ID, report `feedback.next_action`, and do not resubmit automatically |
 
 ## task wait
 
