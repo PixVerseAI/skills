@@ -1,7 +1,7 @@
 ---
 name: pixverse-ai-image-and-video-generator
 description: Generate and edit images, videos, speech, and music with PixVerse CLI; run effect templates, MiniApps, and connected Canvas workflows. Use for PixVerse generation, asset management, and creative production pipelines.
-version: 1.40.0
+version: 1.41.0
 homepage: https://pixverse.ai
 source: https://github.com/PixVerseAI/skills
 ---
@@ -54,6 +54,7 @@ Explicit user constraints take priority over default creative advice. An instruc
 | Task | Read |
 |:---|:---|
 | General prompt advice or models without a dedicated optimizer | [prompting-guide](capabilities/prompting-guide.md) |
+| PixVerse V7 prompt writing or optimization | [pixverse-v7-prompting](capabilities/pixverse-v7-prompting/SKILL.md) |
 | V6 prompt rewriting | [prompt-enhance](capabilities/prompt-enhance.md) |
 | Seedance prompt structure, references, editing, or shot control | [seedance-prompt-optimize](capabilities/seedance-prompt-optimize.md) |
 | Seedance emotional / atmospheric concept development | [seedance-vibe-creating](capabilities/seedance-vibe-creating.md) |

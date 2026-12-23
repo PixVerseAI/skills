@@ -4,6 +4,11 @@ All notable changes to PixVerse Skills will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.41.0] - 2026-12-23
+
+### Added
+- `pixverse-v7-prompting`: write and optimize PixVerse V7 video prompts. It is self-contained and also works as a standalone skill without the CLI.
+
 ## [1.40.0] - 2026-12-23
 
 Sync to PixVerse CLI **v1.5.3**.

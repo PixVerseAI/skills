@@ -28,6 +28,7 @@ pixverse create video --prompt "A cat astronaut floating in space" --json
 Start at [`skills/SKILL.md`](skills/SKILL.md): it routes each task to the one file it needs. Supporting Markdown files are instructions, not separate CLI commands.
 
 - `skills/capabilities/` — one command or command group each: flags, constraints, output, recovery.
+  - [`pixverse-v7-prompting/`](skills/capabilities/pixverse-v7-prompting/SKILL.md) is self-contained: copy the folder to use it as a standalone prompt skill, without the CLI.
 - `skills/workflows/` — multi-step deliverables that chain capabilities.
 - `skills/references/` — shared contracts ([execution](skills/references/execution-contract.md), [prompt editing](skills/references/prompt-contract.md), [persistent assets](skills/references/persistent-assets.md)) and on-demand model and design references.
 - `skills/scripts/` — skill update helpers and the storyboard media helper (needs ImageMagick and ffmpeg).

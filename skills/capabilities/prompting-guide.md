@@ -1,6 +1,6 @@
 ---
 name: pixverse:prompting-guide
-description: Diagnose unclear or inconsistent video/image prompts and suggest focused improvements. Use for prompt advice; model-specific rewriting belongs to the V6 or Seedance optimizer.
+description: Diagnose unclear or inconsistent video/image prompts and suggest focused improvements. Use for prompt advice; model-specific rewriting belongs to the V7, V6, or Seedance optimizer.
 ---
 
 # Prompting Guide
