@@ -1,6 +1,6 @@
 # PixVerse Skills
 
-Agent skill library for [PixVerse CLI](https://www.npmjs.com/package/pixverse) — helps AI agents (Claude Code, Cursor, Codex, etc.) generate videos, images, audio (speech & music), MiniApp projects, and Canvas workflows through structured, composable workflows.
+Agent skill library for [PixVerse CLI](https://www.npmjs.com/package/pixverse) — helps AI agents (Claude Code, Cursor, Codex, etc.) generate videos, images, audio (speech, sound effects & music), MiniApp projects, and Canvas workflows through structured, composable workflows.
 
 ## What is this?
 
@@ -35,7 +35,7 @@ Start at [`skills/SKILL.md`](skills/SKILL.md): it routes each task to the one fi
 
 ## Models and parameters
 
-This skill documents CLI 1.5.1. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
+This skill documents CLI 1.5.3. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
 
 ```bash
 pixverse capabilities create --json

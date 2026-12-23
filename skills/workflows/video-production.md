@@ -7,7 +7,7 @@ Reuse an existing video file or completed video ID when provided; do not regener
 
 1. If requested, upscale via [post-process-video](../capabilities/post-process-video.md). Validate success and replace the working video ID. Default create calls already wait.
 2. Reuse a supplied local video file. For a generated or remote asset ID, download once with `pixverse asset download <id> --type video --dest <directory> --json`; retain the returned `file` path.
-3. Reuse supplied voiceover/music files directly. Generate new audio only when requested and no suitable supplied audio is available, using [create-voice](../capabilities/create-voice.md) or [create-music](../capabilities/create-music.md). Voice requires selecting a preset and passing `--voice-id <preset-id>` (or `--provider-voice-id`).
+3. Reuse supplied voiceover/music files directly. Generate new audio only when requested and no suitable supplied audio is available, using [create-voice](../capabilities/create-voice.md) or [create-music](../capabilities/create-music.md). A preset voice needs `--voice-id <preset-id>` (or `--provider-voice-id`). For sound effects or ambience synchronized to the video, use [video sound](../capabilities/miniapps.md#add-sound-to-a-video), which returns a finished video and needs no muxing.
 
 For example, after choosing a compatible voice:
 

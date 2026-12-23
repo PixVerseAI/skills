@@ -24,7 +24,7 @@ For MiniApp projects, pass the `project_id` and `--type miniapps` explicitly to 
 - **Status labels:** the `status` field in `asset info` (including MiniApps) is a display label such as `Completed` or `Generating`. Branch on `status_code`.
 - **Uploads:** accepted formats are jpg, png, webp, mp4, mov, mp3, wav, m4a, aac and ogg. Size limits and image compression follow [media inputs](../references/execution-contract.md#media-inputs-and-reuse); the original file is not modified. Only `https://` URLs are accepted.
 - **Uploaded assets are not downloadable.** `asset download` only accepts created assets. Uploaded audio is inspected with `asset info <id> --type audio --source upload`. Deleting an upload needs `--source upload` and an explicit `--type`.
-- **MiniApp download:** downloads the project's primary child asset (the first video, otherwise the first image) and reports it as `asset_id` / `asset_type`.
+- **MiniApp download:** downloads the project's primary child asset (the first video, otherwise the first image) and reports it as `asset_id` / `asset_type`. For a [video sound](miniapps.md#add-sound-to-a-video) project this is the video; the separate track is the `audio` entry in `assets` from `asset info`.
 - **Collisions:** downloads never overwrite. On exit 6, choose a fresh destination and download the same asset again; never regenerate.
 - **Delete is irreversible.** Delete only what the user asked to remove.
 

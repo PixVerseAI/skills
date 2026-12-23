@@ -38,7 +38,7 @@ pixverse capabilities --json
 
 No login, no workspace switch, no HTTP, no generation credits.
 
-The bundled file uses a compact encoding (`capability_domains.create.encoding: "normalized"`). Prefer `capabilities create` when you need an expanded, query-ready structure. MiniApps are a separate product surface and are **not** in the Create mode list.
+The bundled file uses a compact encoding (`capability_domains.create.encoding: "normalized"`); from CLI 1.5.2 a `description_ref` is an index into `capability_domains.create.shared_descriptions`. Prefer `capabilities create` when you need an expanded, query-ready structure. MiniApps are a separate product surface and are **not** in the Create mode list.
 
 ## capabilities create (offline)
 
@@ -137,7 +137,7 @@ Each parameter uses a stable logical key plus the real CLI `flag`. Structured fi
 
 Types, defaults, and enums use normalized JSON values. Integers are numbers, not strings. Reference automatic duration is JSON integer `0`; the CLI flag remains `--duration auto` and is normalized before submit.
 
-The registry declares no local length cap for voice text or music prompt/lyrics. Missing length metadata means there is no declared local cap, not that the provider accepts unlimited input; backend validation still applies.
+The registry declares no local length cap for TTS text or music prompt/lyrics. Missing length metadata means there is no declared local cap, not that the provider accepts unlimited input; backend validation still applies.
 
 ### Validation errors (exit 6)
 

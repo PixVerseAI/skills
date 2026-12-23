@@ -56,7 +56,7 @@ pixverse account info --json
 
 Key fields:
 
-- `memberType` / `memberLabel`: subscription tier. 0 Free, 1 Standard, 2 Pro, 3 Premium, 6 Elite, 8 Ultra.
+- `memberType` / `memberLabel`: subscription tier. 0 Free, 1 Standard, 2 Pro, 3 Premium, 6 Elite, 8 Ultra, 10 Level 10.
 - `credits.total`: available credits (personal balance, or the team pool in a team workspace).
 - `credits.daily` / `membership` / `bonus`: personal breakdown; `null` in a team workspace.
 - `credits.used`: team consumption; `null` in personal.

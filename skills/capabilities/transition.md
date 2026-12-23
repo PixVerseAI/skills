@@ -34,6 +34,8 @@ Framing is derived from the input images; there is no `--aspect-ratio` flag. Que
 | PixVerse V7 | `pixverse-v7` (default, CLI 1.5.1+) | `480p` (default) `720p` `1080p` `1440p` | `3`–`60` | No off-peak |
 | PixVerse V6 | `v6` | `360p` `540p` `720p` (default) `1080p` | `1`–`15` | |
 | PixVerse C1 | `pixverse-c1` | `360p` `540p` `720p` (default) `1080p` | `1`–`15` | |
+| Seedance 2.6 | `seedance-2.6` (CLI 1.5.2+) | `720p` (default) `1080p` `2160p` | `4`–`30` | No audio or off-peak control |
+| Seedance 2.6 Flash | `seedance-2.6-flash` (CLI 1.5.3+) | `720p` (default) `1080p` | `4`–`30` | No audio or off-peak control |
 | Seedance 2.5 | `seedance-2.5` | `480p` `720p` (default) `1080p` `2160p` | `4`–`30` | No audio or off-peak control |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | `480p` `720p` (default) | `4`–`30` | No audio or off-peak control |
 | Seedance 2.5 Draft | `seedance-2.5-480draft` | `480p` | `4`–`30` | See [Draft and Final](../references/seedance-draft-final.md) |

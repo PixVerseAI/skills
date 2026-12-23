@@ -34,7 +34,7 @@ For upscaling or audio composition in a deliverable, follow [video production](.
 
 - `pixverse:create-video` -- create videos from text or images
 - `pixverse:edit-video` -- edit video content with a prompt
-- `pixverse:create-voice` -- generate speech audio (TTS) to add as a voiceover
+- `pixverse:create-voice` -- generate speech or sound to add to a video
 - `pixverse:create-music` -- generate a music track
 - `pixverse:task-management` -- check status and wait for tasks
 - `pixverse:asset-management` -- browse, download, and delete assets

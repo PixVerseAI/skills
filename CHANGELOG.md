@@ -4,6 +4,22 @@ All notable changes to PixVerse Skills will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.40.0] - 2026-12-23
+
+Sync to PixVerse CLI **v1.5.3**.
+
+### Added
+- Seedance 2.6 and Seedance 2.6 Flash for video, transition, and reference, including 4K on Seedance 2.6 and audio-only references.
+- Muse Video 2 for video, reference, and edit. In `create reference`, it edits the first video and uses the others as references.
+- Midjourney V8.2 and Niji V7 images, with style controls and upscale / vary operations.
+- Seed Audio 1.5 for standalone speech, sound effects, and ambience, with audio or image references and `--quote-only`.
+- Synchronized sound for an existing video through the `sound_effect_generator` MiniApp, `miniapps quote`, price-locked creation, and `--audio-only` track download.
+
+### Changed
+- `create voice` uses Seed Audio 1.5 by default. A voice ID without a model still selects `speech-2.8-hd`.
+- Prompt length is checked locally for Seedance 2.6 models, Midjourney, and Seed Audio. Seedance 2.6 images upload at up to `6000×6000` and 30 MB.
+- MiniApp errors after acceptance include the project ID and a recovery step.
+
 ## [1.39.0] - 2026-12-16
 
 Sync to PixVerse CLI **v1.5.1**.

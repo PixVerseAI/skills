@@ -1,6 +1,6 @@
 # Image model fallback reference
 
-Read when installed capability discovery is unavailable or to compare model-specific limits. Prefer `pixverse capabilities create image --model <id> --json`. This static reference describes CLI 1.5.1.
+Read when installed capability discovery is unavailable or to compare model-specific limits. Prefer `pixverse capabilities create image --model <id> --json`. This static reference describes CLI 1.5.3.
 
 | Model | `--model` value | Resolution | Aspect ratio | Max I2I refs |
 |:---|:---|:---|:---|---:|
@@ -24,12 +24,13 @@ Read when installed capability discovery is unavailable or to compare model-spec
 | Kling Image 4.0 | `kling-image-4.0` (CLI 1.4.22+) | `1440p` (default) `2160p` `4320p`; long layouts `1080p` (default) `1440p` | `auto` (default) `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9`; long layouts automatic only | 10; webpage 2; e-commerce 3 |
 | Kling Image O3 | `kling-image-o3` | `1080p` `1440p` `2160p` | `16:9` `9:16` `1:1` `4:3` `3:4` `3:2` `2:3` `21:9` | 10 |
 | Kling Image V3 | `kling-image-v3` | `1080p` `1440p` | same as Kling Image O3 | 1 |
+| Midjourney V8.2 / Niji V7 | `midjourney-v8.2`, `midjourney-niji-v7` (CLI 1.5.2+) | `1080p` | `1:1` (default) `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `4:5` `5:4` `21:9` | 4 |
 
 **Region:** models and defaults differ by region. Outside `global`, query the selected region (for example `pixverse --region cn capabilities create image --json`) instead of assuming this table.
 
 ## Shared defaults and validation
 
-- The built-in default model is `seedream-5.5` (CLI 1.5.0+; earlier releases used `gpt-image-2.5-flare`). Built-in quality is `1080p` and framing is `16:9`, except Kling Image 4.0 (`1440p` and `auto`; long layouts `1080p`) and Krea 2 / Krea 3 (`1:1`). Explicit flags and saved creation defaults take precedence. Adding an image does not select `auto`; pass it explicitly where supported.
+- The built-in default model is `seedream-5.5` (CLI 1.5.0+; earlier releases used `gpt-image-2.5-flare`). Built-in quality is `1080p` and framing is `16:9`, except Kling Image 4.0 (`1440p` and `auto`; long layouts `1080p`), Krea 2 / Krea 3 (`1:1`), and the Midjourney models (`1:1`). Explicit flags and saved creation defaults take precedence. Adding an image does not select `auto`; pass it explicitly where supported.
 - Quality aliases are case-insensitive: `1K`=`1080p`, `1.5K`=`1.5k`, `2K`=`1440p`, `4K`=`2160p`, `8K`=`4320p`. They still require model support.
 - An unsupported quality or ratio is adjusted with a warning on stderr. Unsupported models, detail levels, or backgrounds are validation errors (exit 6) raised before upload; do not retry them as transient failures.
 - Reference caps (above) are validated before upload and are independent of the 1–4 output `--count`.
@@ -49,6 +50,7 @@ Read when installed capability discovery is unavailable or to compare model-spec
 | `--complexity` | GPT Image 2.6 Flare/Sunburst | `low`, `medium`, `high` (default); independent of `--detail-level` |
 | `--frame-count`, `--frame-duration-ms` | GPT Image 2.6 with `--output-format gif` | see [GPT Image 2.6](#gpt-image-26) |
 | `--image-layout` | Kling Image 4.0 | `normal` (default), `webpage`, `ecommerce_short`, `ecommerce_medium`, `ecommerce_long` |
+| `--raw`, `--stylize`, `--variety`, `--mj-operation`, `--source-image-id` | Midjourney V8.2, Niji V7 | see [Midjourney](#midjourney) |
 
 `--output-format` is case-insensitive; an invalid value falls back to `png` with a warning. Other models reject these flags. GPT Image 2.5 has no quality-specific ratio rules: `1080p + 9:16` is valid; do not upgrade quality or switch models to obtain a ratio. For `auto`, `5:4`, or `4:5`, choose a Gemini, Seedream, Qwen or H3 Image model.
 
@@ -74,6 +76,15 @@ GPT Image 2.6 Flare and Sunburst (CLI 1.4.22+) are global only. `--seed` is acce
 - **GIF:** `--quality` selects the frame size, which also sets the aspect ratio; `--aspect-ratio` is not sent, and `--background` is accepted but not sent. Sizes are `384x384` (default), `512x512`, `720x720`, `960x960`, `512x288`, `768x432`, `1024x576`, `288x512`, `432x768`, and `576x1024`. `--frame-count` is 2–16 (default 9); the service caps it at 9 for `960x960` and at 12 for `1024x576` and `576x1024`. `--frame-duration-ms` is 20–2000 in steps of 10 (default 200). Both frame flags are rejected for other formats.
 - **Downloads** keep the returned media type, for example `.gif` or `.svg`. Use the returned file path.
 
+### Midjourney
+
+Midjourney V8.2 and Niji V7 (CLI 1.5.2+) are global only. `--seed` is accepted but not sent. `--detail-level` and `--background` are unsupported.
+
+- **Prompt:** at most 1,024 characters. Inline Midjourney parameters such as `--ar`, `--v`, or `--stylize` in the prompt fail with exit 6; use the CLI flags.
+- **Style:** `--raw` (default off), `--stylize` `0`–`1000` (default `100`), and `--variety` `0`–`100` (default `0`).
+- **References:** up to 4, each PNG, JPEG, WebP, or GIF and at most 10 MB.
+- **Upscale or vary a result:** pass its image ID as `--source-image-id` with `--mj-operation upscale-subtle|upscale-creative|vary-subtle|vary-strong`. This submits a new generation and returns a new `image_id`. The vary operations accept an optional `--prompt`; the upscale operations reject it. Reference images, `--aspect-ratio`, the style flags, and `--count` above 1 are rejected.
+
 ## Examples
 
 ```bash
@@ -81,4 +92,6 @@ pixverse create image --model gemini-nano-banana-2.1 --prompt "A panoramic botan
 pixverse create image --model minimax-h3-image --prompt "$PROMPT" --quality 2K --aspect-ratio auto --output-format webp --json
 pixverse create image --model kling-image-4.0 --image-layout ecommerce_medium --image ./watch.png --prompt "A product page for this watch" --json
 pixverse create image --model gpt-image-2.6-flare --prompt "$PROMPT" --output-format gif --quality 512x288 --frame-count 12 --json
+pixverse create image --model midjourney-v8.2 --prompt "A lighthouse in heavy fog" --aspect-ratio 3:2 --stylize 250 --json
+pixverse create image --source-image-id "$IMAGE_ID" --mj-operation upscale-subtle --json
 ```

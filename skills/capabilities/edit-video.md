@@ -22,8 +22,8 @@ pixverse capabilities create edit --model pixverse-v7 --json
 | `--images <inputs...>` | Reference images, labeled `@image1`, `@image2`, ... | see limits below |
 | `--videos <inputs...>` | Additional reference videos, Seedance only, labeled from `@video2`; must not repeat the source | see limits below |
 | `--audios <inputs...>` | Reference audio clips, labeled `@audio1`, ... | see limits below |
-| `-m, --model <model>` | Edit model | `pixverse-v7` (default), `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0-standard`, `seedance-2.0-fast`, `seedance-2.0-mini` |
-| `-q, --quality <q>` | Output quality | V7: `480p` (default) `720p` `1080p` `1440p`; Seedance: `720p` by default, other values per model |
+| `-m, --model <model>` | Edit model | `pixverse-v7` (default), `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0-standard`, `seedance-2.0-fast`, `seedance-2.0-mini`, `muse-video-2` (CLI 1.5.2+) |
+| `-q, --quality <q>` | Output quality | V7: `480p` (default) `720p` `1080p` `1440p`; Seedance: `720p` by default, other values per model; Muse Video 2: `720p` only |
 | `--audio` / `--no-audio` | Generated audio | Seedance 2.0 only; on by default |
 | `--reasoning-level <level>` | Reasoning level | V7 only; the service validates the value |
 | `--idempotency-key <key>` | Stable safe-retry key; see execution contract | optional |
@@ -37,6 +37,9 @@ There is no `--duration`, `--aspect-ratio`, `--count`, `--seed`, `--off-peak`, o
 | Seedance 2.5 | at least `4s` | max 30 | max 9 | max 10 | `30s`, source included |
 | Seedance 2.5 Flash | at least `4s` | max 10 | max 4 | max 5 | `30s`, source included |
 | Seedance 2.0 Standard / Fast / Mini | at least `4s` | max 9 | max 2 | max 3 | `15s`, source included |
+| Muse Video 2 | `4`–`30s` | max 20 | none | max 5 | `30s` |
+
+For Muse Video 2, use [`create reference`](../references/video-reference.md#framing-and-duration) instead to add reference videos or choose the output duration.
 
 The CLI needs the exact source duration. For a media path without known metadata it asks the service; if the duration stays unknown, the command fails with exit 6 before submission. Seedance 2.0 also checks known video dimensions locally.
 

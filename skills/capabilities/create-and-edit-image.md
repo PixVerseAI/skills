@@ -19,7 +19,7 @@ Preserve the requested model and quality; otherwise use defaults or select by re
 
 | Flag | Description | Values / Default |
 |:---|:---|:---|
-| `--prompt <text>` | Prompt text (required) | -- |
+| `--prompt <text>` | Prompt text | required, except with `--mj-operation` |
 | `--image <input>` | Single image input (enables I2I): local file, HTTPS URL, image ID, or media path | pass an image ID or media path to skip upload |
 | `--images <inputs...>` | Multiple image inputs (enables I2I) | per-model reference cap |
 | `-m, --model <model>` | Image model | see discovery above |
@@ -31,12 +31,14 @@ Preserve the requested model and quality; otherwise use defaults or select by re
 | `--output-format <format>` | `png`, `jpeg`, `webp`; GPT Image 2.6 adds `gif` and `svg` | MiniMax H3 Image (CLI 1.4.20+) and GPT Image 2.6 (CLI 1.4.22+) only |
 | `--complexity <level>` | `low`, `medium`, `high` (default) | GPT Image 2.6 only (CLI 1.4.22+) |
 | `--frame-count <n>` / `--frame-duration-ms <ms>` | GIF frames and frame duration | GPT Image 2.6 GIF output only; see [GPT Image 2.6](../references/image-models.md#gpt-image-26) |
+| `--raw` / `--stylize <n>` / `--variety <n>` | Midjourney style controls | Midjourney only (CLI 1.5.2+); see [Midjourney](../references/image-models.md#midjourney) |
+| `--mj-operation <operation>` with `--source-image-id <id>` | Upscale or vary a Midjourney image | Midjourney only (CLI 1.5.2+); see [Midjourney](../references/image-models.md#midjourney) |
 | `--count <number>` | Number of generations | `1`–`4` |
-| `--seed <number>` | Random seed | ignored by Nano Banana 2.1 and 3, MiniMax H3 Image, GPT Image 2.6, Krea, and Kling Image 4.0 |
+| `--seed <number>` | Random seed | ignored by Nano Banana 2.1 and 3, MiniMax H3 Image, GPT Image 2.6, Krea, Kling Image 4.0, and Midjourney |
 | `--idempotency-key <key>` | Stable safe-retry key; see execution contract | optional |
 | `--no-wait` / `--timeout <sec>` / `--json` | Standard flags | timeout `300` |
 
-Models that do not support `--detail-level`, `--background`, `--output-format`, `--complexity`, `--image-layout`, or the GIF frame flags reject them with exit 6 before upload.
+Models that do not support `--detail-level`, `--background`, `--output-format`, `--complexity`, `--image-layout`, the Midjourney flags, or the GIF frame flags reject them with exit 6 before upload.
 
 ## Create or edit one image
 

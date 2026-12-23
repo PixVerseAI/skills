@@ -62,6 +62,6 @@ To combine music with a video, follow [video production](../workflows/video-prod
 
 ## Related Skills
 
-- `pixverse:create-voice` -- generate speech/voiceover audio (TTS)
+- `pixverse:create-voice` -- generate speech, voiceover, or sound effects
 - `pixverse:asset-management` -- list, download, and delete audio assets (`--type audio`)
 - `pixverse:task-management` -- poll audio tasks after `--no-wait` (`--type audio`)

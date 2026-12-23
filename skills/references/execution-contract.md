@@ -1,6 +1,6 @@
 # CLI execution contract
 
-Read once when executing a creation chain or handling results. This describes CLI 1.5.1; use installed command help and version-specific behavior on older releases. Canvas, MiniApps and [schema-driven templates](../capabilities/template.md#schema-driven-templates) keep their own result contracts in their capabilities.
+Read once when executing a creation chain or handling results. This describes CLI 1.5.3; use installed command help and version-specific behavior on older releases. Canvas, MiniApps and [schema-driven templates](../capabilities/template.md#schema-driven-templates) keep their own result contracts in their capabilities.
 
 ## Streams and task identity
 
@@ -110,7 +110,7 @@ Voice/music `--client-request-id` is tracing, not deduplication. Do not automati
 
 ## Media inputs and reuse
 
-Uploads retry transient transport and TLS/connection failures automatically; let the CLI finish. Permission, signature, validation and local-file errors are not retried. Never disable certificate verification to bypass a failure. Video uploads are capped at 200 MiB per file (local files and URL downloads) unless a template declares its own limit; the service validates video dimensions per model. Local JPEG, PNG, and WebP images are compressed as needed to fit `4096×4096` and 20 MB (V6: `1920×1920` and 5 MB); the original file is not modified. The service checks prompt length for image and video generation; the CLI sends the full prompt, so do not truncate it.
+Uploads retry transient transport and TLS/connection failures automatically; let the CLI finish. Permission, signature, validation and local-file errors are not retried. Never disable certificate verification to bypass a failure. Video uploads are capped at 200 MiB per file (local files and URL downloads) unless a template declares its own limit; the service validates video dimensions per model. Local JPEG, PNG, and WebP images are compressed as needed to fit `4096×4096` and 20 MB (V6: `1920×1920` and 5 MB; Seedance 2.6 models: `6000×6000` and 30 MB); the original file is not modified. The CLI sends the full prompt, so do not truncate it. It rejects prompts over 15,000 characters for the Seedance 2.6 models and over 1,024 for Midjourney; for other image and video models the service checks length.
 
 Local files and external HTTPS image URLs are uploaded; URLs can be downloaded locally and re-uploaded. Reuse an existing compatible asset ID or media path to avoid that transfer. `http://` inputs are rejected. Image/video/audio acceptance and media limits depend on the command/model; query the installed capability before assembling mixed references.
 
