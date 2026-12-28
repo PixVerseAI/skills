@@ -1,15 +1,16 @@
 # Image model fallback reference
 
-Read when installed capability discovery is unavailable or to compare model-specific limits. Prefer `pixverse capabilities create image --model <id> --json`. This static reference describes CLI 1.5.3.
+Read when installed capability discovery is unavailable or to compare model-specific limits. Prefer `pixverse capabilities create image --model <id> --json`. This static reference describes CLI 1.5.6.
 
 | Model | `--model` value | Resolution | Aspect ratio | Max I2I refs |
 |:---|:---|:---|:---|---:|
-| Seedream 5.5 | `seedream-5.5` (default, CLI 1.5.0+) | `1080p` `1.5k` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 |
+| Seedream 5.5 | `seedream-5.5` (CLI 1.5.0+) | `1080p` `1.5k` `1440p` | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 10 |
 | GPT Image 2.5 Flare | `gpt-image-2.5-flare` | `1080p` `1440p` `2160p` | `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `2:1` `1:2` `21:9` | 16 |
 | GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | `1080p` `1440p` `2160p` | same as Flare | 16 |
 | GPT Image 2.6 Flare / Sunburst | `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst` (CLI 1.4.22+) | `1080p` `1440p` `2160p`; GIF frame sizes, see [GPT Image 2.6](#gpt-image-26) | same as Flare | 16 (0 for SVG) |
 | GPT Image 2 | `gpt-image-2.0` | `1080p` `1440p` `2160p` | same as Flare | 9 |
-| Nano Banana 3 | `gemini-nano-banana-3` (CLI 1.4.28+) | `1080p` `1440p` `2160p` `4320p` | Seedream 5.5 ratios plus `1:4` `4:1` `1:8` `8:1` | 14 |
+| Muse Image 2 | `muse-image-2` | `1440p` | `1:1` `5:4` `4:3` `3:2` `16:9` `2:1` `21:9` `4:5` `3:4` `2:3` `9:16` `1:2`, plus `auto` with references | 10 |
+| Nano Banana 3 | `gemini-nano-banana-3` (default in CLI 1.5.6) | `1080p` `1440p` `2160p` `4320p` | Seedream 5.5 ratios plus `1:4` `4:1` `1:8` `8:1` | 14 |
 | Qwen Image | `qwen-image` | `720p` `1080p` | `1:1` `16:9` `9:16` `4:3` `3:4` `5:4` `4:5` `3:2` `2:3` `21:9` | 3 |
 | MiniMax H3 Image | `minimax-h3-image` (CLI 1.4.20+) | `1080p` `1440p` `2160p` | same as Seedream 5.5 | 16 |
 | Seedream 5.0 Pro | `seedream-5.0-pro` | `1080p` `1440p` | same as Seedream 5.5 | 10 |
@@ -30,7 +31,7 @@ Read when installed capability discovery is unavailable or to compare model-spec
 
 ## Shared defaults and validation
 
-- The built-in default model is `seedream-5.5` (CLI 1.5.0+; earlier releases used `gpt-image-2.5-flare`). Built-in quality is `1080p` and framing is `16:9`, except Kling Image 4.0 (`1440p` and `auto`; long layouts `1080p`), Krea 2 / Krea 3 (`1:1`), and the Midjourney models (`1:1`). Explicit flags and saved creation defaults take precedence. Adding an image does not select `auto`; pass it explicitly where supported.
+- The global default model is `gemini-nano-banana-3` in CLI 1.5.6. Built-in quality is `1080p` and framing is `16:9`, except Kling Image 4.0 (`1440p` and `auto`; long layouts `1080p`), Krea 2 / Krea 3 (`1:1`), and the Midjourney models (`1:1`). Explicit flags and saved creation defaults take precedence. Muse Image 2 defaults to `1440p` and uses `auto` with references or `1:1` without them. It omits the seed and does not support Relax.
 - Quality aliases are case-insensitive: `1K`=`1080p`, `1.5K`=`1.5k`, `2K`=`1440p`, `4K`=`2160p`, `8K`=`4320p`. They still require model support.
 - An unsupported quality or ratio is adjusted with a warning on stderr. Unsupported models, detail levels, or backgrounds are validation errors (exit 6) raised before upload; do not retry them as transient failures.
 - Reference caps (above) are validated before upload and are independent of the 1–4 output `--count`.

@@ -40,7 +40,6 @@ ElevenLabs and Lyria reject `--lyrics` even alongside the other flags; put lyric
 | MiniMax Music 3.0 | `music-3.0` | MiniMax | Yes | No |
 | MiniMax Music 2.6 *(default)* | `music-2.6` | MiniMax | Yes | No |
 | ElevenLabs Music V2 | `music-v2` | ElevenLabs | No | No |
-| ElevenLabs Music | `music-v1` | ElevenLabs | No | No |
 | Google Lyria 3 Pro | `lyria-3-pro-preview` | Google | No | Up to 10 images |
 
 All models support auto lyrics and instrumental output. From CLI 1.5.0 the service sets the duration; the CLI ignores `--duration-seconds` and `--no-duration-auto`. The CLI imposes no local prompt or lyrics length cap; do not truncate input, and report backend validation errors.

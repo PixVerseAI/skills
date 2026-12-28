@@ -7,7 +7,7 @@ description: Create smooth transition animations between a first and a last keyf
 
 Animate from a first keyframe to a last keyframe: face/object morphs, scene transitions, or before/after reveals. Pass the first and last frames, in order, with `--images` (exactly two). For a longer storyboard, create one transition per consecutive pair of frames.
 
-Relax flags are accepted; see the [execution contract](../references/execution-contract.md#relax-mode). For Seedance 480p Drafts and paid 1080p or 4K Final creation, read [Draft and Final](../references/seedance-draft-final.md).
+V7, V7 Flash and V7 Draft do not support Relax. For paid Finals, see [V7 Draft and Final](../references/video-models.md#v7-draft-and-final). For other models, check Relax availability in the [execution contract](../references/execution-contract.md#relax-mode). For Seedance 480p Drafts and paid 1080p or 4K Final creation, read [Draft and Final](../references/seedance-draft-final.md).
 
 ## create transition
 
@@ -17,7 +17,7 @@ Relax flags are accepted; see the [execution contract](../references/execution-c
 | `--prompt <text>` | Prompt to guide transition | required for the Seedance models, `minimax-h3`, `minimax-h3-max`, `wan-3.0`, `happywan`, and `kling-4.0`; optional for the others |
 | `-m, --model <model>` | Video model | See the table below |
 | `-q, --quality <q>` | Video quality | model-specific (see table) |
-| `-d, --duration <sec>` | Duration | model-specific (default `5`; Veo `4`; Kling 4.5 Preview `10`) |
+| `-d, --duration <sec>` | Duration | model-specific (default `5`; Kling 4.5 Preview `10`) |
 | `--count <n>` | Generations | `1`–`4`; Seedance 2.5 Flash always creates one |
 | `--seed <n>` | Random seed | -- |
 | `--audio` / `--no-audio` | Enable or disable audio generation | model-dependent |
@@ -32,6 +32,8 @@ Framing is derived from the input images; there is no `--aspect-ratio` flag. Que
 | Model | `--model` value | Quality | Duration | Notes |
 |:---|:---|:---|:---|:---|
 | PixVerse V7 | `pixverse-v7` (default, CLI 1.5.1+) | `480p` (default) `720p` `1080p` `1440p` | `3`–`60` | No off-peak |
+| PixVerse V7 Flash | `pixverse-v7-flash` | `480p` (default) `720p` | `3`–`60` | No Relax or off-peak |
+| PixVerse V7 Draft | `pixverse-v7-480draft` | `480p` | `3`–`60` | No Relax or off-peak |
 | PixVerse V6 | `v6` | `360p` `540p` `720p` (default) `1080p` | `1`–`15` | |
 | PixVerse C1 | `pixverse-c1` | `360p` `540p` `720p` (default) `1080p` | `1`–`15` | |
 | Seedance 2.6 | `seedance-2.6` (CLI 1.5.2+) | `720p` (default) `1080p` `2160p` | `4`–`30` | No audio or off-peak control |
@@ -46,12 +48,8 @@ Framing is derived from the input images; there is no `--aspect-ratio` flag. Que
 | Wan 3.0 | `wan-3.0` | `480p` `720p` (default) `1080p` | `2`–`30` | No off-peak |
 | HappyWan | `happywan` (CLI 1.4.27+) | `480p` (default) `720p` `1080p` | `2`–`45` | No off-peak |
 | Kling 4.5 Preview | `kling-4.5-preview` (CLI 1.5.1+) | `480p` (default) `1080p` | `3`–`45` (default `10`) | No audio or off-peak control |
+| Kling 4.5 Preview Draft | `kling-4.5-preview-480draft` | `480p` (default) `1080p` | `3`–`45` | One draft at 480p, direct generation at 1080p |
 | Kling 4.0 | `kling-4.0` | `720p` `1080p` (default) `2160p` (CLI 1.4.25+) | `3`–`30` | No audio or off-peak control |
-| Kling O3 / 3.0 | `kling-o3-pro`, `kling-o3-standard`, `kling-3.0-pro`, `kling-3.0-standard` | set by model ID (omit `--quality`) | `3`–`15` | No off-peak |
-| Veo 3.1 Standard / Fast | `veo-3.1-standard`, `veo-3.1-fast` | `720p` (default) `1080p` `2160p` | `4` (default) `6` `8` | `1080p` requires `8`; no off-peak |
-| Veo 3.1 Lite | `veo-3.1-lite` | `720p` (default) `1080p` | `4` (default) `6` `8` | No audio or off-peak control |
-
-Kling O3/3.0 resolution is selected entirely by the model ID; an explicit `--quality` is ignored with a warning. The `-4k` IDs support `create video` only.
 
 ## Results
 

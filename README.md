@@ -36,7 +36,7 @@ Start at [`skills/SKILL.md`](skills/SKILL.md): it routes each task to the one fi
 
 ## Models and parameters
 
-This skill documents CLI 1.5.3. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
+This skill documents CLI 1.5.6. Query the installed CLI instead of relying on a static catalog; these queries are offline and need no login:
 
 ```bash
 pixverse capabilities create --json

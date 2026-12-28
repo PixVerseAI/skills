@@ -7,7 +7,7 @@ description: Create AI videos from text prompts (T2V), images (I2V), or referenc
 
 For text-to-video use `create video --prompt`; add `--image` for image-to-video. For `create reference` with image/video/audio references, read [reference generation](../references/video-reference.md) only; do not load it for a normal text/image-to-video request. For Seedance 480p Drafts and paid 1080p or 4K Final creation, read [Draft and Final](../references/seedance-draft-final.md).
 
-Relax flags are accepted; see the [execution contract](../references/execution-contract.md#relax-mode).
+V7, V7 Flash and V7 Draft do not support Relax. For paid Finals, see [V7 Draft and Final](../references/video-models.md#v7-draft-and-final). For other models, check Relax availability in the [execution contract](../references/execution-contract.md#relax-mode).
 
 ## Parameter discovery
 
@@ -23,7 +23,7 @@ Use the installed result for supported flags, defaults, enums, and limits. Witho
 
 | Flag | Description | Values / Default |
 |:---|:---|:---|
-| `--prompt <text>` | Prompt text | required, except image-to-video with `kling-4.5-preview` (CLI 1.5.1+) |
+| `--prompt <text>` | Prompt text | required, except image-to-video with standard V7, V7 Draft or Kling 4.5 Preview |
 | `--image <input>` | Image input (enables I2V): local file, HTTPS URL, image ID, or media path | pass an existing image ID or media path to skip upload |
 | `-m, --model <model>` | Video model | `pixverse-v7` by default (CLI 1.5.0+); see discovery above |
 | `-d, --duration <sec>` | Duration in seconds | model-specific (default `5`) |

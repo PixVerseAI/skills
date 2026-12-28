@@ -13,7 +13,7 @@ Relax flags are accepted; see the [execution contract](../references/execution-c
 
 Query `pixverse capabilities create image --model <id> --json` for the chosen model, or `pixverse capabilities create image --json` to find the installed default. Without it (CLI before 1.4.0), use `pixverse create image --help` with the [static image model reference](../references/image-models.md), which also covers model-specific defaults, region availability, and reference limits.
 
-Preserve the requested model and quality; otherwise use defaults or select by requested resolution, reference count, and speed. The default is `seedream-5.5` (CLI 1.5.0+). Models differ by region; query capabilities in the selected region.
+Preserve the requested model and quality; otherwise use defaults or select by requested resolution, reference count, and speed. The global default is `gemini-nano-banana-3` in CLI 1.5.6. Models differ by region; query capabilities in the selected region.
 
 ## Flags
 

@@ -102,6 +102,12 @@ fi
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_current_model_references(self):
+        docs = "\n".join(p.read_text() for p in SKILLS.rglob("*.md"))
+        self.assertNotRegex(docs, r"veo-3\.1-|kling-(o3|3\.0)-|music-v1\b")
+        for active in ("music-v2", "kling-image-o3", "muse-image-2", "pixverse-v7-flash"):
+            self.assertIn(active, docs)
+
     def test_local_links_resolve(self):
         for path in list(SKILLS.rglob("*.md")) + [ROOT / "README.md"]:
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):

@@ -16,6 +16,8 @@ Discover and use PixVerse effect templates to create videos or images. Templates
 | `template search "<keyword>" --json` | `{"items", "total"}` |
 | `template info <id> --json` | Full detail; always inspect it before choosing inputs |
 
+CLI 1.5.6 uses V6 for traditional templates with an empty or historical model ID. Keep template-specific IDs even when they are absent from the standalone video catalog.
+
 Useful `template info` fields: `template_type`, `effect_type`, `supported_features`, `duration`, `display_prompt` (presentation text, not a request for user input), `template_model`, `template_paid`, `video_base_cost`, `web_thumbnail_video_url`.
 
 `template info` also returns normalized `input_requirements`: `images.required` / `optional`, `prompt.mode` and ordered `slots`. `complete: false` means some requirements are unknown; inspect the current detail rather than guessing. Slot descriptions and `example_url` explain the inputs. View an example before describing its contents, and never treat it as the user's own reference.
